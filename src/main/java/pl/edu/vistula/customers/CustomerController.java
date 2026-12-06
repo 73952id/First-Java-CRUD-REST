@@ -31,6 +31,13 @@ public class CustomerController {
         return service.findByName(name);
     }
 
+    @GetMapping("/statistics")
+    public CustomerStatistics statistics() {
+        return new CustomerStatistics(service.count(), "73438");
+    }
+
+    public record CustomerStatistics(long totalCustomers, String contributorStudentId) { }
+
     @GetMapping("/{id}")
     public ResponseEntity<Customer> get(@PathVariable long id) {
         return ResponseEntity.of(service.findById(id));

@@ -23,6 +23,10 @@ public class CustomerService {
         return repository.findAll(CUSTOMER_ORDER);
     }
 
+    public long count() {
+        return repository.count();
+    }
+
     public List<Customer> findByName(String name) {
         return name == null || name.isBlank()
             ? findAll()
