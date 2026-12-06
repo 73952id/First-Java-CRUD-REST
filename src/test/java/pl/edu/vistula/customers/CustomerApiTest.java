@@ -26,6 +26,36 @@ class CustomerApiTest {
     @Autowired CustomerService service;
 
     @Test
+    void statisticsTracksCustomerCreationAndDeletion() throws Exception {
+        MvcResult before = mvc.perform(get("/api/customers/statistics"))
+            .andExpect(status().isOk())
+            .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
+            .andExpect(jsonPath("$.totalCustomers").isNumber())
+            .andExpect(jsonPath("$.contributorStudentId").isString())
+            .andExpect(jsonPath("$.contributorStudentId").value("73438"))
+            .andReturn();
+        long baseline = json.readTree(before.getResponse().getContentAsString())
+            .get("totalCustomers").asLong();
+
+        MvcResult created = mvc.perform(post("/api/customers").contentType(APPLICATION_JSON).content("""
+            {"name": "Statistics Test", "email": "statistics@example.com", "company": "Vistula"}
+            """))
+            .andExpect(status().isCreated()).andReturn();
+        long id = json.readTree(created.getResponse().getContentAsString()).get("id").asLong();
+        mvc.perform(get("/api/customers/{id}", id)).andExpect(status().isOk())
+            .andExpect(jsonPath("$.name").value("Statistics Test"));
+        mvc.perform(get("/api/customers/statistics"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.totalCustomers").value(baseline + 1))
+            .andExpect(jsonPath("$.contributorStudentId").value("73438"));
+
+        mvc.perform(delete("/api/customers/{id}", id)).andExpect(status().isNoContent());
+        mvc.perform(get("/api/customers/statistics"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.totalCustomers").value(baseline));
+    }
+
+    @Test
     void restCrudUsesTheSameDataAsTheApplication() throws Exception {
         MvcResult result = mvc.perform(post("/api/customers").contentType(APPLICATION_JSON).content("""
             {"id": 999999, "name": "John Demo", "email": "john@example.com", "company": "Studio"}
