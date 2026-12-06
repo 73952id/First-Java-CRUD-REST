@@ -53,7 +53,7 @@ curl -i -X POST "$base/api/customers" -H 'Content-Type: application/json'   -d '
 
 ## Verification and collaboration
 
-See [verification evidence](doc/README.md) and [the teammate prompts](TEAMMATE-PROMPTS.md). The import is based on the ZIP of the original project.
+See [verification evidence](doc/README.md). The import is based on the ZIP of the original project.
 
 - [Incoming statistics PR by Valeriia, student ID 73438](https://github.com/73952id/First-Java-CRUD-REST/pull/1) — merged. The endpoint counts customers in the same H2 database used by the UI and CRUD API.
 - [Outgoing statistics PR by Maria, student ID 73952](https://github.com/valeriia73438/First-Java-CRUD-REST/pull/1) — merged. The teammate's project manages students and exposes `GET /api/students/statistics`.
