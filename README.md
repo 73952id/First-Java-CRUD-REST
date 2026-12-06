@@ -27,6 +27,7 @@ A customer has an integer `id`, a required `name`, a required valid `email`, and
 | PUT | `/api/customers/{id}` | `200 OK`, updated customer |
 | DELETE | `/api/customers/{id}` | `204 No Content` |
 | GET | `/api/customers?name=John` | `200 OK`, matching customers |
+| GET | `/api/customers/statistics` | `200 OK`, numeric `totalCustomers` and `contributorStudentId` |
 | GET | `/api/info` | `200 OK`, `studentId`, `applicationName`, `version` without authentication |
 
 Malformed JSON, validation errors, and nonnumeric IDs produce `400 Bad Request`. A missing customer produces `404 Not Found` on GET, PUT with a valid body, and DELETE.
@@ -39,6 +40,7 @@ These examples use Bash and curl. Set `id` to the ID returned by POST before run
 base=http://127.0.0.1:8080
 curl -i "$base/api/info"
 curl -i "$base/api/customers"
+curl -i "$base/api/customers/statistics"
 curl -i -X POST "$base/api/customers" -H 'Content-Type: application/json'   -d '{"name":"John Demo","email":"john@example.com","company":"Studio"}'
 id=4 # Replace with the ID from the POST response
 curl -i "$base/api/customers/$id"
@@ -53,7 +55,7 @@ curl -i -X POST "$base/api/customers" -H 'Content-Type: application/json'   -d '
 
 See [verification evidence](doc/README.md) and [the teammate prompts](TEAMMATE-PROMPTS.md). The import is based on the ZIP of the original project.
 
-- Incoming statistics PR to this repository — pending teammate contribution. The endpoint contract is `GET /api/customers/statistics` with JSON fields `totalCustomers` and `contributorStudentId`.
-- Outgoing statistics PR to the teammate's repository — pending the teammate's REST repository.
+- [Incoming statistics PR by Valeriia, student ID 73438](https://github.com/73952id/First-Java-CRUD-REST/pull/1) — merged. The endpoint counts customers in the same H2 database used by the UI and CRUD API.
+- [Outgoing statistics PR by Maria, student ID 73952](https://github.com/valeriia73438/First-Java-CRUD-REST/pull/1) — merged. The teammate's project manages students and exposes `GET /api/students/statistics`.
 
-After both PRs are merged, link them here, complete the statistics evidence, and submit only the public repository URL as Online text in Platon.
+Submit only the public repository URL as Online text in Platon.

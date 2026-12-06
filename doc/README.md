@@ -1,6 +1,6 @@
 # Verification evidence
 
-Maven passed all 10 tests, including the REST integration tests. The screenshots below show the real Vaadin UI and HTTP responses from the same local Spring Boot instance with a separate in-memory H2 database. The HTTP client was Node.js Fetch. The capture renders the request and response data returned by the running app.
+Maven passed all 11 tests, including the REST integration tests. The screenshots below show the Vaadin UI and actual HTTP responses from local Spring Boot runs using an in-memory H2 database. The HTTP client was Node.js Fetch.
 
 | Evidence | What it shows |
 | --- | --- |
@@ -9,5 +9,4 @@ Maven passed all 10 tests, including the REST integration tests. The screenshots
 | [Filter and update](03-filter-update.png) | A mixed-case name substring finds the demo customer. PUT returns the updated customer and 200. |
 | [Delete and errors](04-delete-errors.png) | DELETE returns 204. GET after deletion returns 404. An invalid POST returns 400. |
 | [Application information](05-application-info.png) | The public endpoint returns the student ID, app name, and version. |
-
-The statistics capture is pending the incoming teammate Pull Request. After merging, capture the count before creating a demo customer, after creating it, and after deleting it. Verify the count increases by one and returns to its starting value, and that the response shows the contributor's student ID.
+| [Customer statistics](06-customer-statistics.png) | The count increases by one after POST and returns to its original value after DELETE. Each statistics response reports contributor student ID `73438`. |
